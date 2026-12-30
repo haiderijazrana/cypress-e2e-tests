@@ -1,0 +1,37 @@
+name: tests
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        spec: [catalogue, cart, login, known-defects]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 22, cache: npm }
+      - uses: actions/cache@v6
+        with:
+          path: ~/.cache/Cypress
+          key: cypress-${{ hashFiles('package-lock.json') }}
+      - run: npm ci
+      - run: npx cypress install
+      - run: npm run typecheck
+      - run: npx cypress run --spec "cypress/e2e/${{ matrix.spec }}.cy.ts"
+      - uses: actions/upload-artifact@v7
+        if: failure()
+        with:
+          name: screenshots-${{ matrix.spec }}
+          path: cypress/screenshots
+          if-no-files-found: ignore
+          retention-days: 7

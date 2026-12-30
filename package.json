@@ -1,0 +1,16 @@
+{
+  "name": "cypress-e2e-tests",
+  "version": "1.0.0",
+  "scripts": {
+    "test": "cypress run",
+    "open": "cypress open",
+    "typecheck": "tsc --noEmit"
+  },
+  "description": "Cypress + TypeScript end-to-end tests with API stubbing",
+  "devDependencies": {
+    "@types/node": "^20.19.43",
+    "cypress": "^15.21.2",
+    "typescript": "^7.1.2"
+  },
+  "private": true
+}

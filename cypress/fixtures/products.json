@@ -1,0 +1,7 @@
+{
+  "Items": [
+    { "id": 1, "cat": "phone", "title": "Stub Phone", "price": 100, "desc": "First stubbed product", "img": "imgs/galaxy_s6.jpg" },
+    { "id": 2, "cat": "phone", "title": "Stub Phone Plus", "price": 250, "desc": "Second stubbed product", "img": "imgs/Lumia_1520.jpg" }
+  ],
+  "LastEvaluatedKey": { "id": "2" }
+}
